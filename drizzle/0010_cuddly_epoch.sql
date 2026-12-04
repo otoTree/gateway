@@ -1,0 +1,1 @@
+ALTER TABLE "generation_tasks" ADD COLUMN "pricing_rule_snapshot" jsonb;

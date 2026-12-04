@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tokenhub</title>
+    <link rel="stylesheet" href="/admin/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">th</span>
+        <div class="brand-copy"><strong>tokenhub</strong><span>SERVICE CONSOLE</span></div>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main class="shell">
+      <header class="topbar">
+        <div class="page-heading">
+          <h1 id="page-title">总览</h1>
+          <p id="page-subtitle">运行态摘要</p>
+        </div>
+        <button id="refresh" class="icon-button" title="刷新" aria-label="刷新">↻</button>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+    <script type="module" src="/admin/app.js"></script>
+  </body>
+</html>

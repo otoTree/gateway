@@ -1,0 +1,6 @@
+CREATE INDEX "generation_tasks_created_cursor_idx" ON "generation_tasks" USING btree ("created_at" DESC NULLS LAST,"id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "generation_tasks_account_created_cursor_idx" ON "generation_tasks" USING btree ("account_id","created_at" DESC NULLS LAST,"id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "generation_tasks_status_created_cursor_idx" ON "generation_tasks" USING btree ("status","created_at" DESC NULLS LAST,"id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "generation_tasks_stale_text_idx" ON "generation_tasks" USING btree ("updated_at") WHERE "generation_tasks"."task_type" = 'text' AND "generation_tasks"."status" = 'processing' AND "generation_tasks"."billing_status" = 'reserved';--> statement-breakpoint
+CREATE INDEX "request_logs_created_cursor_idx" ON "request_logs" USING btree ("created_at" DESC NULLS LAST,"id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "request_logs_account_created_cursor_idx" ON "request_logs" USING btree ("account_id","created_at" DESC NULLS LAST,"id" DESC NULLS LAST);

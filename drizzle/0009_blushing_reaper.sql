@@ -1,0 +1,1 @@
+ALTER TYPE "public"."provider_auth_mode" ADD VALUE 'aliyun_ak' BEFORE 'none';

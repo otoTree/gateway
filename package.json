@@ -1,0 +1,38 @@
+{
+  "name": "public-model-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp -R src/admin-ui dist/src/admin-ui && cp -R drizzle dist/drizzle",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:studio": "drizzle-kit studio",
+    "db:import-json": "tsx scripts/import-json-to-database.ts",
+    "billing:repair": "tsx scripts/repair-billing.ts",
+    "test": "vitest run",
+    "test:redis": "vitest run tests/redis.integration.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1125.0",
+    "@fastify/cors": "^10.0.1",
+    "@fastify/static": "^9.3.0",
+    "drizzle-orm": "^0.45.2",
+    "fastify": "^5.1.0",
+    "postgres": "^3.4.7",
+    "redis": "^5.12.1",
+    "undici": "^6.29.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.10",
+    "@types/node": "^22.10.2",
+    "drizzle-kit": "^0.31.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}

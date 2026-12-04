@@ -1,0 +1,2 @@
+CREATE INDEX "generation_tasks_token_created_idx" ON "generation_tasks" USING btree ("api_token_id","created_at");--> statement-breakpoint
+CREATE INDEX "generation_tasks_token_provider_task_idx" ON "generation_tasks" USING btree ("api_token_id","provider_task_id") WHERE "generation_tasks"."provider_task_id" IS NOT NULL;
