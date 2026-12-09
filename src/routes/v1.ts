@@ -111,6 +111,10 @@ export async function registerV1Routes(app: FastifyInstance, gateway: GatewaySer
     return reply.status(result.statusCode).send(result.body);
   });
 
+  app.post("/v1/responses", { bodyLimit: 32 * 1024 * 1024 }, (request, reply) =>
+    forwardPassthrough(gateway, request, reply)
+  );
+
   app.route({
     method: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     url: "/v1/*",

@@ -45,10 +45,15 @@ export function hasUpstreamError(payload: Record<string, unknown>): boolean {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
     return ["error", "Error"].some((key) => {
       const error = (value as Record<string, unknown>)[key];
-      return typeof error === "string" ? Boolean(error.trim())
-        : Boolean(error && typeof error === "object" && Object.keys(error).length);
+      return hasErrorContent(error);
     });
   });
+}
+
+function hasErrorContent(value: unknown): boolean {
+  if (typeof value === "string") return Boolean(value.trim());
+  if (value && typeof value === "object") return Object.values(value).some(hasErrorContent);
+  return Boolean(value);
 }
 
 // Diagnostics retain the response shape, but never credentials or media bodies.

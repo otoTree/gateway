@@ -720,6 +720,25 @@ describe("video preparation worker ownership", () => {
 });
 
 describe("Volcengine asset requests", () => {
+  it("polls Processing then accepts Active when the upstream includes an empty Error object", async () => {
+    const statuses = ["Processing", "Active"];
+    const fetchImpl: typeof fetch = async () => Response.json({
+      Result: { Id: "asset-empty-error", Status: statuses.shift(), Error: { Code: "", Message: "" } },
+      ResponseMetadata: { Action: "GetAsset", RequestId: "empty-error-response" }
+    });
+    const client = new VolcengineAssetProvider(fetchImpl);
+    const bearerProvider = { ...provider(), authMode: "bearer" as const, secretRef: "plain:test-token" };
+    await expect(client.getAsset(bearerProvider, library(), "asset-empty-error")).resolves.toMatchObject({ status: "Processing", errorCode: null });
+    await expect(client.getAsset(bearerProvider, library(), "asset-empty-error")).resolves.toMatchObject({ status: "Active", errorCode: null });
+  });
+
+  it("keeps Failed asset status terminal even when its Error object is empty", async () => {
+    const client = new VolcengineAssetProvider(async () => Response.json({
+      Result: { Status: "Failed", Error: { Code: "", Message: "" } }
+    }));
+    await expect(client.getAsset(provider(), library(), "failed-asset")).resolves.toMatchObject({ status: "Failed", errorCode: "asset_processing_failed" });
+  });
+
   it("uses Authorization Bearer when a Volcengine asset channel uses bearer authentication", async () => {
     let capturedAuthorization = "";
     const fetchImpl: typeof fetch = async (_input, init) => {

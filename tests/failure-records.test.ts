@@ -18,6 +18,19 @@ describe("upstream failure diagnostics", () => {
     expect(hasUpstreamError({ error: null, status: "processing" })).toBe(false);
   });
 
+  it.each([null, {}, { Code: "", Message: "" }, { Code: "  ", Message: null }, { details: {} }])(
+    "ignores empty error placeholders in successful asset responses: %j", (error) => {
+      expect(hasUpstreamError({ Result: { Status: "Active", Error: error } })).toBe(false);
+      expect(hasUpstreamError({ Result: { Status: "Processing", Error: error } })).toBe(false);
+    }
+  );
+
+  it.each([{ Code: "Rejected", Message: "" }, { Code: "", Message: "Denied" }, { details: { reason: "Denied" } }])(
+    "still rejects populated error objects: %j", (error) => {
+      expect(hasUpstreamError({ Result: { Status: "Active", Error: error } })).toBe(true);
+    }
+  );
+
   it("preserves HTTP metadata and response through multiple public error wrappers", () => {
     const payload = { error: { code: "quota_exceeded", message: "Upstream quota exhausted" } };
     rememberUpstreamResponse(payload, Response.json(payload, { status: 429, headers: { "x-request-id": "provider-429" } }), "GenerateImage");
